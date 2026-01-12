@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Portfolio Dark Theme Design System */
+
+@layer base {
+  :root {
+    /* Dark theme as default - professional developer portfolio */
+    --background: 210 30% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 30% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 35% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 170 100% 72%;
+    --primary-foreground: 210 30% 6%;
+
+    --secondary: 200 65% 58%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 25% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 200 65% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 18%;
+    --ring: 170 100% 72%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors for portfolio */
+    --glow: 170 100% 72%;
+    --glow-secondary: 200 65% 58%;
+    --surface: 215 30% 10%;
+    --surface-hover: 215 28% 14%;
+    
+    /* Glassmorphism */
+    --glass-bg: 215 30% 12% / 0.8;
+    --glass-border: 215 25% 25% / 0.5;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(170 100% 72%), hsl(200 65% 58%));
+    --gradient-surface: linear-gradient(180deg, hsl(215 30% 12%), hsl(215 30% 8%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(170 100% 72% / 0.15), transparent 70%);
+
+    --sidebar-background: 215 30% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 170 100% 72%;
+    --sidebar-primary-foreground: 210 30% 6%;
+    --sidebar-accent: 215 28% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 25% 20%;
+    --sidebar-ring: 170 100% 72%;
+  }
+
+  .dark {
+    --background: 210 30% 6%;
+    --foreground: 210 40% 98%;
+    --card: 215 30% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 35% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 170 100% 72%;
+    --primary-foreground: 210 30% 6%;
+    --secondary: 200 65% 58%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 25% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 200 65% 58%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 25% 20%;
+    --input: 215 25% 18%;
+    --ring: 170 100% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl;
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 
+      0 4px 30px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.3), transparent);
+  }
+
+  /* Glow effects */
+  .glow-border {
+    @apply relative;
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.4);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+
+  /* Section styling */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-2 text-primary glow-text;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-lg mb-12;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply transform -translate-y-1;
+    box-shadow: 
+      0 8px 40px rgba(0, 0, 0, 0.4),
+      0 0 30px -10px hsl(var(--primary) / 0.3);
+  }
+
+  /* Tech badge */
+  .tech-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium;
+    background: hsl(var(--muted));
+    color: hsl(var(--primary));
+    border: 1px solid hsl(var(--primary) / 0.2);
+  }
+
+  /* Button glow variant */
+  .btn-glow {
+    @apply relative overflow-hidden;
+    background: var(--gradient-primary);
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.5);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 30px -5px hsl(var(--primary) / 0.7);
+  }
+
+  /* Navigation link */
+  .nav-link {
+    @apply relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200;
+  }
+
+  .nav-link:hover {
+    @apply text-primary;
+  }
+
+  .nav-link.active {
+    @apply text-primary;
+  }
+
+  .nav-link.active::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary;
+    box-shadow: 0 0 8px 2px hsl(var(--primary) / 0.5);
+  }
+
+  /* Skill category tab */
+  .skill-tab {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+  }
+
+  .skill-tab:hover {
+    @apply text-foreground;
+    background: hsl(var(--surface-hover));
+  }
+
+  .skill-tab.active {
+    @apply text-primary-foreground;
+    background: var(--gradient-primary);
+    box-shadow: 0 0 15px -3px hsl(var(--primary) / 0.5);
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Proficiency bar */
+  .proficiency-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+  }
+
+  .proficiency-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: var(--gradient-primary);
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+
+  /* Feedback button */
+  .feedback-btn {
+    @apply fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.4);
+  }
+
+  .feedback-btn:hover {
+    box-shadow: 0 6px 30px hsl(var(--primary) / 0.6);
+    transform: translateY(-2px);
+  }
+
+  /* Admin badge */
+  .admin-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+    background: hsl(var(--destructive) / 0.2);
+    color: hsl(var(--destructive));
+    border: 1px solid hsl(var(--destructive) / 0.3);
+  }
+}
+
+@layer utilities {
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Hide scrollbar */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
